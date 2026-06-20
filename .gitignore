@@ -50,3 +50,6 @@ next-env.d.ts
 !.vscode/extensions.json
 .idea
 *.swp
+
+# claude code
+.claude
