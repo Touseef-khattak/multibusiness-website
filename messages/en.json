@@ -1,0 +1,214 @@
+{
+  "site": {
+    "company": "Khalid Attallah Al Osaimi Est.",
+    "companyFull": "Khalid Attallah Al Osaimi Est. for Trading & Construction",
+    "tagline": "Trading & Construction",
+    "rights": "All rights reserved."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "contact": "Contact",
+    "services": "Our Divisions",
+    "medical": "Medical Equipment",
+    "perfumes": "Perfumes & Cosmetics",
+    "construction": "Construction & Waterproofing",
+    "requestConsultation": "Request a Consultation",
+    "language": "Language",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "switcher": {
+    "eyebrow": "Internal Preview",
+    "title": "Design Directions",
+    "subtitle": "Khalid Attallah Al Osaimi Est. — corporate website concepts. Open any variant below to explore the full bilingual experience.",
+    "enter": "View Variant",
+    "flagshipBadge": "Recommended · Flagship",
+    "v4Title": "Flagship — Obsidian & Champagne",
+    "v4Desc": "The recommended deploy-ready build. Content-rich, bold and premium: stats, deep service pages, projects portfolio, certifications, live chat, map and Vision 2030 — modeled on best-in-class industry sites.",
+    "v1Title": "Variant 1 — Editorial Heritage",
+    "v1Desc": "Deep navy with restrained gold. Serif editorial typography, full-bleed hero, magazine-style stacked divisions.",
+    "v2Title": "Variant 2 — Modern Corporate",
+    "v2Desc": "Warm ivory and gold-forward. Geometric sans, split-screen hero, interactive tabbed divisions, mega-menu.",
+    "v3Title": "Variant 3 — Dark Luxe",
+    "v3Desc": "Near-black navy with glowing gold accents. Minimal spotlight hero, accordion divisions, glass-blur navigation.",
+    "note": "This switcher is for internal demo only and is not part of the client-facing site.",
+    "langLabel": "Preview language"
+  },
+  "home": {
+    "metaTitle": "Three Industries, One Trusted Name",
+    "metaDescription": "Khalid Attallah Al Osaimi Est. delivers medical equipment, premium fragrance & cosmetic development, and construction & waterproofing solutions across Saudi Arabia.",
+    "hero": {
+      "headline": "Three Industries. One Trusted Name.",
+      "subheadline": "Khalid Attallah Al Osaimi Est. delivers medical equipment, premium fragrance & cosmetic development, and construction & waterproofing solutions across Saudi Arabia — backed by decades of trust, precision, and after-sales support.",
+      "ctaPrimary": "Request a Consultation",
+      "ctaSecondary": "Explore Our Divisions"
+    },
+    "intro": {
+      "eyebrow": "Who We Are",
+      "text": "One trusted partner for diverse procurement and project needs — operating with the same commitment to quality and reliability across every division we run."
+    },
+    "divisions": {
+      "title": "Our Divisions",
+      "subtitle": "Three specialized fields, one standard of excellence.",
+      "learnMore": "Learn more"
+    },
+    "why": {
+      "title": "Why Businesses Choose Us",
+      "points": [
+        "Decades of combined experience across three specialized industries",
+        "One trusted partner for diverse procurement and project needs",
+        "Dedicated after-sales support and long-term maintenance",
+        "Local expertise, Saudi Arabia-wide reach"
+      ]
+    },
+    "closing": {
+      "headline": "Have a project or inquiry in mind?",
+      "body": "Whether it's medical procurement, a fragrance line, or a construction project — our team is ready to help.",
+      "cta": "Contact Us"
+    }
+  },
+  "divisions": {
+    "medical": {
+      "name": "Medical Equipment & Supplies",
+      "short": "Reliable medical equipment, instruments, accessories, and consumables — backed by responsive after-sales support and maintenance you can count on."
+    },
+    "perfumes": {
+      "name": "Perfumes & Cosmetics",
+      "short": "From fragrance formulation to private label production and packaging design — we bring premium beauty products to market, end to end."
+    },
+    "construction": {
+      "name": "Construction & Waterproofing",
+      "short": "Architectural and structural design, general contracting, and specialized waterproofing & insulation — delivered with full project supervision."
+    }
+  },
+  "services": {
+    "offerTitle": "What We Offer",
+    "whyTitle": "Why It Matters",
+    "backToDivisions": "All Divisions",
+    "medical": {
+      "metaTitle": "Medical Equipment & Supplies",
+      "metaDescription": "Reliable medical equipment, tools, instruments, accessories and consumables for healthcare providers across Saudi Arabia, with after-sales support and maintenance.",
+      "title": "Medical Equipment & Supplies",
+      "intro": "We supply hospitals, clinics, and healthcare providers across Saudi Arabia with reliable medical equipment, tools, instruments, accessories, and consumables — paired with responsive after-sales support and maintenance.",
+      "offer": [
+        "Medical equipment & diagnostic instruments",
+        "Medical tools & surgical instruments",
+        "Medical accessories & consumables",
+        "After-sales technical support & maintenance contracts"
+      ],
+      "why": "Healthcare providers can't afford downtime or unreliable supply chains. We act as a dependable partner — sourcing quality equipment and standing behind it with ongoing maintenance and support long after delivery.",
+      "cta": "Request a Quote for Medical Supplies"
+    },
+    "perfumes": {
+      "metaTitle": "Perfumes & Cosmetic Product Development",
+      "metaDescription": "Fragrance and cosmetic formulation, private label manufacturing, packaging design and expert consultation — from concept to market-ready product.",
+      "title": "Perfumes & Cosmetic Product Development",
+      "intro": "We help brands and entrepreneurs bring premium fragrance and cosmetic products to life — from initial formulation through to packaged, market-ready product.",
+      "offer": [
+        "Fragrance & cosmetic product formulation and development",
+        "Private label manufacturing services",
+        "Quality product design & development",
+        "Packaging design & development",
+        "Import of fragrance oils & perfume accessories",
+        "Expert consultation for brand owners and entrepreneurs"
+      ],
+      "why": "Launching a fragrance or cosmetic line involves far more than a good scent — it requires formulation expertise, reliable sourcing, and packaging that reflects the brand's identity. We support every step of that journey.",
+      "cta": "Start Your Fragrance / Cosmetic Project"
+    },
+    "construction": {
+      "metaTitle": "Construction, Design & Waterproofing Services",
+      "metaDescription": "End-to-end construction — architectural and structural design, general contracting, specialized waterproofing and insulation, with full project management.",
+      "title": "Construction, Design & Waterproofing Services",
+      "intro": "We deliver end-to-end construction solutions — from architectural design through to execution and specialized waterproofing — backed by full project management and supervision.",
+      "offer": [
+        "General contracting & construction",
+        "Architectural & structural design",
+        "Specialized waterproofing & insulation solutions",
+        "Project management & supervision"
+      ],
+      "why": "A successful project depends on getting design, execution, and protection right — together. We manage that full lifecycle in-house, reducing risk and ensuring lasting quality from foundation to finish.",
+      "cta": "Discuss Your Construction Project"
+    }
+  },
+  "about": {
+    "metaTitle": "About Us",
+    "metaDescription": "Khalid Attallah Al Osaimi Est. for Trading & Construction — a Saudi Arabia-based company delivering dependable solutions across three specialized industries.",
+    "title": "About Us",
+    "eyebrow": "Our Story",
+    "body": [
+      "Khalid Attallah Al Osaimi Est. for Trading & Construction is a Saudi Arabia-based company built on a simple principle: deliver dependable, high-quality solutions across the industries we serve, and stand behind every delivery with genuine support.",
+      "What sets us apart is the breadth of our expertise. Rather than specializing in a single field, we operate across three carefully chosen domains — medical equipment & supplies, perfume & cosmetic product development, and construction & waterproofing services. Each division is run with the same commitment to quality, reliability, and long-term partnership."
+    ],
+    "missionLabel": "Our Mission",
+    "mission": "To be a trusted, dependable partner for businesses and institutions across Saudi Arabia — wherever our expertise can add value.",
+    "differentTitle": "What Makes Us Different",
+    "different": [
+      "Multi-industry expertise under one trusted name",
+      "Strong after-sales and ongoing support culture",
+      "Local market knowledge with international sourcing standards",
+      "A long-term partnership approach, not one-off transactions"
+    ]
+  },
+  "contact": {
+    "metaTitle": "Contact Us",
+    "metaDescription": "Tell us about your inquiry — medical procurement, a fragrance line, or a construction project — and our team will respond within one business day.",
+    "title": "Contact Us",
+    "intro": "Tell us about your inquiry and our team will get back to you shortly.",
+    "form": {
+      "name": "Full Name",
+      "namePlaceholder": "Your full name",
+      "email": "Email Address",
+      "emailPlaceholder": "you@company.com",
+      "phone": "Phone Number",
+      "phonePlaceholder": "+966 5X XXX XXXX",
+      "company": "Company Name",
+      "companyPlaceholder": "Your company (optional)",
+      "division": "Which division are you interested in?",
+      "message": "Message",
+      "messagePlaceholder": "How can we help?",
+      "optional": "Optional",
+      "submit": "Submit Inquiry",
+      "submitting": "Sending…",
+      "success": "Thank you. Your inquiry has been received — we typically respond within one business day.",
+      "error": "Something went wrong. Please try again or reach us on WhatsApp."
+    },
+    "divisionOptions": {
+      "placeholder": "Select a division",
+      "medical": "Medical Equipment & Supplies",
+      "perfumes": "Perfumes & Cosmetics",
+      "construction": "Construction & Waterproofing",
+      "unsure": "Not sure yet"
+    },
+    "validation": {
+      "nameRequired": "Please enter your full name.",
+      "emailRequired": "Please enter your email address.",
+      "emailInvalid": "Please enter a valid email address.",
+      "phoneRequired": "Please enter your phone number.",
+      "phoneInvalid": "Please enter a valid phone number.",
+      "divisionRequired": "Please select a division.",
+      "messageRequired": "Please enter a message.",
+      "messageShort": "Your message is a little short — please add more detail."
+    },
+    "info": {
+      "whatsappLabel": "WhatsApp",
+      "whatsappText": "Chat with us directly",
+      "whatsappCta": "Start a WhatsApp chat",
+      "locationLabel": "Location",
+      "locationValue": "Saudi Arabia",
+      "locationNote": "Exact address & map pin to be confirmed.",
+      "responseLabel": "Response time",
+      "responseValue": "We typically respond within 1 business day."
+    }
+  },
+  "whatsapp": {
+    "float": "Chat on WhatsApp",
+    "prefill": "Hello, I'd like to inquire about your services."
+  },
+  "common": {
+    "learnMore": "Learn more",
+    "readMore": "Read more",
+    "getInTouch": "Get in Touch",
+    "exploreDivisions": "Explore Our Divisions"
+  }
+}
