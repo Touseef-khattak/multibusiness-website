@@ -9,11 +9,17 @@ export default getRequestConfig(async ({ requestLocale }) => {
     : routing.defaultLocale;
 
   const base = (await import(`../messages/${locale}.json`)).default;
-  // v4 (flagship) keeps its richer copy in a separate file to stay maintainable.
-  const v4 = (await import(`../messages/v4.${locale}.json`)).default;
+  // The rich site content lives in a separate file to stay maintainable.
+  const extra = (await import(`../messages/site.${locale}.json`)).default;
 
   return {
     locale,
-    messages: { ...base, ...v4 },
+    // Both files contribute to the `site` namespace (base = brand strings,
+    // extra = the rich page content), so that one key is merged, not clobbered.
+    messages: {
+      ...base,
+      ...extra,
+      site: { ...base.site, ...extra.site },
+    },
   };
 });

@@ -41,31 +41,32 @@ const config: Config = {
           300: '#e2d3b6',
         },
         ink: '#1c1a17',
-        // ---- V4 "Obsidian + Champagne" flagship system ----
+        // ---- Flagship system — "Dark Luxe" (near-black navy + glowing gold) ----
+        // Token names kept (obsidian/champagne) but values are the navy+gold palette.
         obsidian: {
-          950: '#070708',
-          900: '#0a0a0c',
-          850: '#0e0e11',
-          800: '#131318',
-          700: '#1b1b22',
-          600: '#26262f',
-          500: '#34343f',
-          400: '#4a4a57',
+          950: '#060a18',
+          900: '#0b1124',
+          850: '#0e1730',
+          800: '#121b33',
+          700: '#1a2747',
+          600: '#22315a',
+          500: '#2f4170',
+          400: '#4a5d8f',
         },
         champagne: {
-          50: '#fbf6ea',
-          100: '#f5ead0',
-          200: '#ecd9ab',
-          300: '#e6c98c', // primary gold
-          400: '#d8b775',
-          500: '#c5a35e',
-          600: '#a2854b',
-          700: '#7d6638',
+          50: '#fbf7ec',
+          100: '#f4e9c8',
+          200: '#e9d18d',
+          300: '#dfbb5e', // primary glowing gold
+          400: '#d4a437',
+          500: '#c08a23',
+          600: '#a06d1c',
+          700: '#7d531a',
         },
         pearl: {
-          DEFAULT: '#f5f5f2',
-          dim: '#cfcfca',
-          muted: '#9a9a95',
+          DEFAULT: '#f5f6fa',
+          dim: '#c7ccd8',
+          muted: '#8b93a6',
         },
         // Subtle per-division accents (used sparingly on obsidian)
         accentMed: '#5bb8b0', // clinical teal

@@ -1,99 +1,72 @@
-# Khalid Attallah Al Osaimi Est. — Multi-Variant Corporate Website
+# Khalid Attallah Al Osaimi Est. — Corporate Website
 
-A single Next.js (App Router) app containing **three distinct design variants** of a
-6-page bilingual (English + Arabic, full RTL) B2B company-profile site, so all three
-can be previewed/demoed from one deployment.
+The final, deploy-ready bilingual (English + Arabic, full RTL) company-profile site for
+**Khalid Attallah Al Osaimi Est. for Trading & Construction** — a Saudi group operating
+across three divisions: Medical Equipment & Supplies, Perfumes & Cosmetics, and
+Construction & Waterproofing.
+
+Built with **Next.js 15 (App Router) · TypeScript · Tailwind CSS · next-intl ·
+framer-motion**. Theme: **"Dark Luxe"** — near-black navy (`#060a18` / `#0b1124`) with
+glowing gold accents (`#dfbb5e`), elegant serif display type, content-rich layouts.
 
 ## Run
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000  (uses PORT if set, e.g. PORT=3100 npm run dev)
+npm run dev        # http://localhost:3000
 ```
 
-Open **`/`** — the internal variant switcher — and jump into any variant. The switcher
-is for demo only and is not part of the client-facing site.
+> If port 3000 is busy: PowerShell `$env:PORT='3100'; npm run dev`.
 
-> **Start here:** the **Flagship (`/en/v4`, `/ar/v4`)** is the recommended, deploy-ready
-> build — content-rich "Obsidian + Champagne", modeled on the client's three reference
-> sites (UFP MedTech, Huda waterproofing, Dehnee perfumes). V1–V3 are earlier concept
-> directions kept for comparison.
+`/` redirects to `/en`. Locale is always prefixed (`/en/...`, `/ar/...`).
 
-> Note: if port 3000 is busy, start with `PORT=3100 npm run dev` (PowerShell:
-> `$env:PORT='3100'; npm run dev`).
-
-## Routes
-
-Locale is always prefixed (`/en/...`, `/ar/...`); `/` redirects to `/en`.
+## Pages
 
 ```
-/en  /ar                              → variant switcher (internal)
-/en/v1   /en/v2   /en/v3              → Home (and /ar equivalents)
-/{locale}/{v1|v2|v3}/about
-/{locale}/{v1|v2|v3}/contact
-/{locale}/{v1|v2|v3}/services/medical
-/{locale}/{v1|v2|v3}/services/perfumes
-/{locale}/{v1|v2|v3}/services/construction
+/{locale}                       Home (long-scroll: hero, stats, divisions,
+                                 why-us, process, certifications + Vision 2030,
+                                 projects preview, testimonials, CTA)
+/{locale}/services/medical      Medical Equipment & Supplies (deep)
+/{locale}/services/perfumes     Perfumes & Cosmetic Development (deep)
+/{locale}/services/construction Construction, Design & Waterproofing (deep)
+/{locale}/about                 About — story, mission/vision, values, leadership
+/{locale}/projects              Projects portfolio (filterable by division)
+/{locale}/contact               Contact — form + map/store-locator + WhatsApp
 ```
 
-## The three variants
-
-| | Concept | Palette | Type | Hero | 3-Divisions UX | Nav |
-|---|---|---|---|---|---|---|
-| **V1** | Editorial Heritage | Navy-dominant, gold accent | Playfair + Inter / Noto Naskh | Full-bleed | Alternating stacked sections | Top bar + dropdown |
-| **V2** | Modern Corporate | Ivory + gold-forward | Space Grotesk + Inter / Tajawal | Split-screen | Interactive tabs | Top bar + mega-menu |
-| **V3** | Dark Luxe / Spotlight | Near-black navy + gold glow | Sora + Inter / Cairo | Minimal spotlight | Vertical accordion | Glass-blur top nav |
-
-Each variant has its own Navbar, Footer, Hero, ServiceCard/ServicePage, ContactForm and
-icon set under `components/v{1,2,3}/` — no shared visual components.
+Every page: floating live-chat + WhatsApp widget, scroll animations, per-page localized
+SEO metadata, one `<h1>`, semantic landmarks.
 
 ## Internationalization
 
-- **next-intl** with locale-prefixed routing (`localePrefix: 'always'`).
-- Copy lives in `messages/en.json` and `messages/ar.json` (formal MSA Arabic).
-- `<html lang dir>` is set per locale; layouts use Tailwind **logical properties**
-  (`ps/pe/ms/me/start/end`, `text-start/end`) so RTL mirrors layout, not just text.
-- Visible **EN / AR** switcher in every variant's navbar (preserves the current path).
+- **next-intl**, locale-prefixed routing (`localePrefix: 'always'`).
+- Copy in `messages/` — base UI in `en.json` / `ar.json`; the rich site content in
+  `v4.en.json` / `v4.ar.json` (merged at load in `i18n/request.ts`). Arabic is formal MSA.
+- `<html lang dir>` set per locale; layouts use Tailwind **logical properties**
+  (`ps/pe/ms/me/start/end`) so RTL mirrors layout, not just text.
+- Visible **EN / AR** switcher in the navbar (preserves the current path).
 
-## Shared (non-visual) code
+## Structure
 
-- `i18n/` — routing, request config, navigation helpers
-- `lib/contactForm.ts` — Zod validation (bilingual messages injected per locale)
-- `lib/divisions.ts` — generic division metadata
-- `lib/config.ts` — WhatsApp number, map embed, contact details (**placeholders**)
-- `app/api/contact/route.ts` — placeholder inquiry endpoint (logs to server console)
+```
+app/[locale]/         layout (chrome + fonts) + the 7 routes
+app/api/contact/      placeholder inquiry endpoint (logs to server console)
+components/site/      all UI: Navbar, Footer, ChatWidget, Hero, ServicePage,
+                      ContactForm, ProjectsGrid, home/*, service/*, primitives
+i18n/                 routing, request config, navigation helpers
+lib/                  config (WhatsApp/map/contact), divisions, contactForm (Zod)
+messages/             en.json, ar.json, v4.en.json, v4.ar.json
+```
 
-## Flagship (v4) — what's inside
+## Placeholders to confirm with the client before launch
 
-Long-scroll Home (hero with the 3 divisions in-view → animated stats band → divisions
-showcase → why-us → process → certifications + Vision 2030 → projects preview →
-testimonials → CTA), three **deep** service pages (capability grids, segments, systems &
-applications, process, stats, related projects), an **About** page (story, mission/vision,
-values, leadership), a filterable **Projects/portfolio** page, and a **Contact** page with
-form + map/store-locator + WhatsApp. Plus a floating **live-chat + WhatsApp** widget on
-every page, scroll animations (framer-motion), and per-division accent colors.
+These read as production copy but are not yet verified facts:
+- **Founding year / stats** — `messages/v4.*.json` → `v4.brand.foundedYear`, `v4.stats.*`,
+  `v4.stats.sinceLabel` (currently "1998 / 25+ / 500+ / 20+").
+- **Projects** (`v4.projects.items[]`), **testimonials** (`v4.testimonials.items[]`),
+  **certifications** (`v4.certifications.items[]`) — representative placeholders.
+- **WhatsApp number, phone, email** — `lib/config.ts`.
+- **Map pin / branch address** — `MAP_EMBED_SRC` in `lib/config.ts` + `v4.contact.branches`.
 
-### Placeholder content in v4 to confirm with the client
-These read as deploy-ready but are not yet verified facts — update before go-live:
-- **Founding year / stats** — `messages/v4.en.json` & `messages/v4.ar.json` →
-  `v4.brand.foundedYear`, `v4.stats.*`, `v4.stats.sinceLabel` (currently "1998 / 25+ /
-  500+ / 20+"). _You said you'll supply the real founding year — change `foundedYear` and
-  the matching `sinceLabel`/stat._
-- **Projects** — `v4.projects.items[]` are representative placeholders (titles, cities,
-  years). Swap for real case studies.
-- **Testimonials** — `v4.testimonials.items[]` are anonymized placeholders.
-- **Certifications** — `v4.certifications.items[]` list common ISO/SFDA/SBC standards;
-  keep only those actually held.
-- **Branches / map** — `v4.contact.branches[]` + `MAP_EMBED_SRC` (Riyadh placeholder).
-
-## Placeholders to replace before launch
-
-- **WhatsApp number** and **contact phone/email** — `lib/config.ts`
-- **Map pin / address** — `MAP_EMBED_SRC` in `lib/config.ts` (currently a generic
-  Saudi Arabia map)
-- Imagery is on-brand inline SVG (no real product photography), per brief.
-
-## Deploy
-
-Deploy as a single Vercel project (no env vars required). One URL serves all three
-variants in both languages.
+The contact form validates in both languages and posts to `/api/contact` (logs only — no
+email/CRM yet). Domain: **khalid-alosaimi.trade**. Deploy as a single Vercel project.
