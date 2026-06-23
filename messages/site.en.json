@@ -343,6 +343,8 @@
       "whatsappOption": "Continue on WhatsApp",
       "formOption": "Send a message",
       "namePlaceholder": "Your name",
+      "emailPlaceholder": "Your email (optional)",
+      "emailInvalid": "Please enter a valid email.",
       "messagePlaceholder": "Type your message…",
       "send": "Send",
       "sent": "Thanks — we'll get back to you shortly. For an instant reply, use WhatsApp.",
@@ -356,7 +358,8 @@
       "followTitle": "Follow us",
       "vision": "Proudly supporting Saudi Vision 2030",
       "newsletterNote": "Inquiries answered within one business day.",
-      "backToTop": "Back to top"
+      "backToTop": "Back to top",
+      "credit": "Designed & developed by"
     }
   }
 }

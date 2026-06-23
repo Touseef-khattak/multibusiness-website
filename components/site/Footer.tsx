@@ -17,7 +17,7 @@ export default function Footer() {
     <footer className="relative overflow-hidden border-t border-white/10 bg-obsidian-950 text-pearl-dim">
       <div className="pointer-events-none absolute -top-32 start-1/4 h-72 w-72 rounded-full bg-champagne-500/5 blur-3xl" />
 
-      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8">
+      <div className="relative mx-auto max-w-7xl px-5 pt-16 pb-4 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* brand */}
           <div className="lg:col-span-4">
@@ -101,13 +101,35 @@ export default function Footer() {
         {/* vision strip */}
         <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex items-center gap-2 text-xs text-pearl-muted">
-            <Shield className="text-sm text-champagne-300" />
-            {tf('vision')}
+            {/* <Shield className="text-sm text-champagne-300" />
+            {tf('vision')} */}
+            {tf('credit')}{' '}
+            <a
+              href="https://digitalkarvan.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-champagne-300 underline-offset-2 transition hover:text-champagne-200 hover:underline"
+            >
+              DigitalKarvan
+            </a>
           </p>
           <p className="text-xs text-pearl-muted">
             © 2026 {tSite('companyFull')}. {tSite('rights')}
           </p>
         </div>
+
+        {/* development credit */}
+        {/* <div className="text-center text-xs text-pearl-muted">
+          {tf('credit')}{' '}
+          <a
+            href="https://digitalkarvan.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-champagne-300 underline-offset-2 transition hover:text-champagne-200 hover:underline"
+          >
+            DigitalKarvan
+          </a>
+        </div> */}
       </div>
     </footer>
   );
