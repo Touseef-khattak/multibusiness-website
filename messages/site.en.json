@@ -1,8 +1,8 @@
 {
   "site": {
     "brand": {
-      "since": "Since 1998",
-      "foundedYear": "1998",
+      "since": "15+ years of combined expertise",
+      "foundedYear": "",
       "tagline": "Trading & Contracting Group"
     },
     "nav": {
@@ -12,27 +12,27 @@
       "projects": "Projects",
       "contact": "Contact",
       "getQuote": "Request a Quote",
-      "medical": "Medical Equipment & Supplies",
-      "perfumes": "Perfumes & Cosmetics",
-      "construction": "Construction & Waterproofing",
-      "medicalShort": "Medical",
-      "perfumesShort": "Perfumes",
+      "medical": "Healthcare Solutions",
+      "perfumes": "Perfume & Cosmetic Development",
+      "construction": "Construction, Design & Waterproofing",
+      "medicalShort": "Healthcare",
+      "perfumesShort": "Perfume",
       "constructionShort": "Construction"
     },
     "hero": {
       "eyebrow": "Khalid Attallah Al Osaimi Est.",
       "titleLine1": "Three industries.",
       "titleLine2": "One standard of excellence.",
-      "subtitle": "A Saudi trading and contracting group delivering medical equipment, premium fragrance & cosmetic development, and construction & waterproofing — with the precision, partnership, and after-sales commitment that serious projects demand.",
+      "subtitle": "A Saudi trading and contracting group delivering medical equipment, premium fragrance & cosmetic development, and construction, waterproofing & architectural design — with the precision, partnership, and after-sales commitment that serious projects demand.",
       "ctaPrimary": "Request a Consultation",
       "ctaSecondary": "Explore Our Divisions",
       "scroll": "Scroll to explore",
       "trustNote": "Trusted by healthcare providers, brand owners, and developers across the Kingdom."
     },
     "stats": {
-      "sinceLabel": "Operating across Saudi Arabia since 1998",
+      "sinceLabel": "A multidisciplinary Saudi group with over 15 years of combined expertise",
       "items": [
-        { "value": "25", "suffix": "+", "label": "Years of combined expertise" },
+        { "value": "15", "suffix": "+", "label": "Years of combined experience" },
         { "value": "500", "suffix": "+", "label": "Projects & orders delivered" },
         { "value": "3", "suffix": "", "label": "Specialized divisions" },
         { "value": "20", "suffix": "+", "label": "Cities served across KSA" }
@@ -66,12 +66,12 @@
       "title": "Why businesses across the Kingdom choose us",
       "subtitle": "The advantages of a multi-industry group with a single accountable point of contact.",
       "items": [
-        { "title": "Multi-industry expertise", "body": "Three specialized divisions under one trusted name — procurement, product development, and construction handled by people who do only that." },
-        { "title": "After-sales you can count on", "body": "We stand behind every delivery with responsive support and long-term maintenance — not a sale-and-disappear model." },
-        { "title": "Local knowledge, global standards", "body": "Deep understanding of the Saudi market paired with international sourcing and quality standards." },
-        { "title": "Partnership, not transactions", "body": "We invest in long-term relationships and recurring partnerships rather than one-off jobs." },
-        { "title": "End-to-end accountability", "body": "From first consultation to final handover, a single team owns the outcome and the timeline." },
-        { "title": "Aligned with Vision 2030", "body": "Our growth across health, industry, and the built environment supports the Kingdom's national ambitions." }
+        { "title": "15+ years of experience", "body": "More than fifteen years of combined industry experience across our divisions." },
+        { "title": "Multidisciplinary expertise", "body": "Healthcare, niche perfumes & cosmetic development, construction and architectural design — under one roof." },
+        { "title": "Quality & reliability", "body": "A consistent commitment to quality, reliability, and customer satisfaction." },
+        { "title": "Innovative & sustainable", "body": "Innovative and sustainable engineering solutions built for lasting value." },
+        { "title": "Professional execution", "body": "Professional project execution backed by dependable technical support." },
+        { "title": "Trusted partnership", "body": "Long-term partnerships built on trust and integrity." }
       ]
     },
     "process": {
@@ -106,7 +106,7 @@
     "projects": {
       "eyebrow": "Selected Work",
       "title": "A track record across three industries",
-      "subtitle": "A selection of representative engagements. Detailed case studies available on request.",
+      "subtitle": "Our multidisciplinary expertise lets us undertake projects across healthcare, perfume & cosmetic development, and construction & engineering — through careful planning, technical expertise, efficient execution, and continuous support.",
       "viewAll": "View all projects",
       "metaTitle": "Projects & Portfolio",
       "metaDescription": "Selected projects across medical supply, perfume & cosmetic development, and construction & waterproofing delivered by Khalid Attallah Al Osaimi Est.",
@@ -142,8 +142,8 @@
     },
     "cta": {
       "eyebrow": "Let's talk",
-      "title": "Have a project or inquiry in mind?",
-      "body": "Whether it's medical procurement, a fragrance line, or a construction project — tell us what you need and our team will respond within one business day.",
+      "title": "Have a project or requirement?",
+      "body": "Contact us today and discover how our expertise and integrated solutions can help you achieve your goals.",
       "primary": "Request a Consultation",
       "secondary": "Chat on WhatsApp"
     },
@@ -169,16 +169,15 @@
         "metaDescription": "Reliable medical equipment, surgical instruments, accessories and consumables for healthcare providers across Saudi Arabia — with responsive after-sales support and maintenance contracts.",
         "eyebrow": "Division 01 — Healthcare",
         "tagline": "Equipping healthcare with reliability",
-        "heroTitle": "Medical Equipment & Supplies",
+        "heroTitle": "Healthcare Solutions",
         "heroIntro": "We supply hospitals, clinics, laboratories, and healthcare providers across the Kingdom with dependable medical equipment, tools, instruments, accessories, and consumables — and we back every delivery with responsive after-sales support and maintenance.",
         "lead": "Healthcare can't afford downtime or unreliable supply chains. We act as a long-term procurement partner — sourcing quality equipment and standing behind it long after delivery.",
         "capabilities": [
-          { "title": "Medical equipment & diagnostics", "body": "Diagnostic and clinical equipment sourced from trusted manufacturers, specified to your department's needs." },
-          { "title": "Surgical tools & instruments", "body": "Precision surgical instruments and medical tools for operating theatres and procedure rooms." },
-          { "title": "Accessories & consumables", "body": "A dependable supply of medical accessories and consumables, with replenishment programs to prevent stock-outs." },
-          { "title": "Hospital & clinic supply", "body": "Comprehensive supply packages for new facilities, expansions, and ongoing operations." },
-          { "title": "After-sales technical support", "body": "Responsive technical support so critical equipment stays operational when it matters most." },
-          { "title": "Maintenance contracts", "body": "Planned preventive maintenance and service agreements that protect your investment over its lifetime." }
+          { "title": "Comprehensive medical equipment", "body": "Diagnostic and clinical equipment sourced from trusted manufacturers and specified to each department's needs." },
+          { "title": "Medical tools & instruments", "body": "Precision surgical tools and medical instruments for operating theatres and procedure rooms." },
+          { "title": "Medical accessories", "body": "A dependable range of medical accessories that keep clinical workflows running." },
+          { "title": "Consumables & medical supplies", "body": "Reliable supply and replenishment of medical consumables to prevent stock-outs." },
+          { "title": "After-sales support & maintenance", "body": "Responsive technical support, genuine spare parts, and maintenance contracts that protect your investment." }
         ],
         "segments": {
           "items": ["Hospitals", "Private clinics", "Laboratories", "Surgical & day-care centers", "Pharmacies", "Home healthcare providers"]
@@ -200,16 +199,15 @@
         "metaDescription": "Fragrance and cosmetic formulation, private label and OEM/ODM manufacturing, packaging design and expert consultation — from concept to market-ready product, across Saudi Arabia.",
         "eyebrow": "Division 02 — Beauty & Fragrance",
         "tagline": "From formulation to finished shelf",
-        "heroTitle": "Perfumes & Cosmetic Product Development",
+        "heroTitle": "Perfume & Cosmetic Development",
         "heroIntro": "We help brands and entrepreneurs bring premium fragrance and cosmetic products to life — from the first formulation through to a packaged, market-ready product, end to end.",
-        "lead": "Launching a fragrance or cosmetic line takes far more than a beautiful scent. It takes formulation expertise, reliable sourcing, and packaging that captures the brand. We support every step of that journey.",
+        "lead": "Launching a fragrance or cosmetic line takes far more than a beautiful scent. It takes formulation expertise, quality testing, and packaging that captures the brand. We support every step of that journey.",
         "capabilities": [
-          { "title": "Formulation & development", "body": "Custom fragrance and cosmetic formulation — adjusted for character, longevity, and your target market." },
-          { "title": "Private label & OEM/ODM", "body": "Turn your concept into a branded product with our private label and manufacturing services." },
-          { "title": "Product design & development", "body": "Quality product design that translates a brand idea into a refined, sellable product." },
-          { "title": "Packaging design & development", "body": "Bottles, caps, and packaging designed and developed to reflect a premium identity." },
-          { "title": "Fragrance oils & accessories import", "body": "Import of fragrance oils and perfume accessories from trusted international suppliers." },
-          { "title": "Expert consultation", "body": "Guidance for brand owners and entrepreneurs at every stage — from idea to launch." }
+          { "title": "Product formulation & development", "body": "Custom fragrance and cosmetic formulation, refined for character, longevity, and your target market." },
+          { "title": "Private label manufacturing", "body": "Turn your concept into a branded product with our private-label and OEM/ODM manufacturing." },
+          { "title": "Quality testing & regulatory compliance", "body": "Quality testing and regulatory compliance so your products are safe and market-ready." },
+          { "title": "Packaging design & development", "body": "Bottles, caps, and packaging designed and developed to express a premium identity." },
+          { "title": "Technical support & expert consultation", "body": "Guidance for brand owners and entrepreneurs at every stage, from idea to launch." }
         ],
         "journey": {
           "subtitle": "Your product, from concept to shelf",
@@ -240,9 +238,10 @@
         "lead": "A successful project depends on getting design, execution, and protection right, together. We manage the full lifecycle in-house, reducing risk and ensuring lasting quality from foundation to finish.",
         "capabilities": [
           { "title": "General contracting & construction", "body": "Reliable execution for residential, commercial, and mixed-use projects, managed to schedule and budget." },
-          { "title": "Architectural & structural design", "body": "Design that balances form, function, and constructability — engineered to Saudi Building Code." },
-          { "title": "Waterproofing & insulation", "body": "Specialized waterproofing and thermal insulation systems matched to each application." },
-          { "title": "Project management & supervision", "body": "Full site supervision and project management that keep quality, safety, and timelines on track." }
+          { "title": "Architectural & structural design", "body": "Design that balances form, function, and constructability — engineered to the Saudi Building Code." },
+          { "title": "Project management & supervision", "body": "Full site supervision and project management that keep quality, safety, and timelines on track." },
+          { "title": "Specialized waterproofing & insulation", "body": "Specialized waterproofing and thermal insulation systems matched to each application." },
+          { "title": "Innovative & sustainable engineering", "body": "Forward-looking, sustainable engineering solutions that add long-term value." }
         ],
         "systems": {
           "subtitle": "The right system for every surface and condition",
@@ -284,39 +283,43 @@
       "metaTitle": "About Us",
       "metaDescription": "Khalid Attallah Al Osaimi Est. for Trading & Construction — a Saudi group delivering dependable solutions across medical supply, perfume & cosmetic development, and construction & waterproofing.",
       "eyebrow": "Our Story",
-      "title": "One group. Three industries. A single standard.",
-      "lead": "Khalid Attallah Al Osaimi Est. for Trading & Construction is a Saudi company built on a simple principle: deliver dependable, high-quality solutions across the industries we serve — and stand behind every delivery with genuine support.",
+      "title": "One establishment. Multiple disciplines. A single standard.",
+      "lead": "Khalid Attallah Al Osaimi Est. is a multidisciplinary Saudi establishment founded on the principles of excellence, innovation, and integrity. It was established by a group of engineers and industry professionals who recognized the need for reliable, integrated solutions across multiple sectors.",
       "story": [
-        "What sets us apart is the breadth of our expertise. Rather than specializing in a single field, we operate across three carefully chosen domains — medical equipment & supplies, perfume & cosmetic product development, and construction & waterproofing services.",
-        "Each division is run with the same commitment to quality, reliability, and long-term partnership. The result is a group that can support a healthcare provider, a brand owner, and a developer with the same dependable standard."
+        "Our journey began with a shared vision among experienced professionals working in their respective fields. After years of delivering successful projects and building industry expertise, we recognized the opportunity to create a company capable of providing smart, integrated solutions under one roof.",
+        "Today we operate across healthcare, niche perfume & cosmetic development, and construction, architectural design & waterproofing — each division run with the same commitment to quality, reliability, and long-term partnership."
       ],
       "mission": {
         "label": "Our Mission",
-        "body": "To be a trusted, dependable partner for businesses and institutions across Saudi Arabia — wherever our expertise can add value."
+        "body": "To provide innovative, reliable, and sustainable solutions across healthcare, niche perfumes and cosmetic product development, and construction and architectural design services — through technical excellence, quality assurance, and a customer-centric approach. We support our clients with end-to-end services, from concept and formulation to manufacturing, packaging, compliance, and technical support."
       },
       "vision": {
         "label": "Our Vision",
-        "body": "To be the Kingdom's most reliable multi-industry partner, growing alongside Saudi Arabia's ambitions for health, industry, and the built environment."
+        "body": "To become a trusted, leading multidisciplinary organization recognized for delivering world-class products and services — fostering innovation and creating long-term value for customers and communities."
       },
-      "valuesTitle": "What we stand for",
+      "valuesTitle": "Core Values",
       "values": [
-        { "title": "Reliability", "body": "We do what we say — and stand behind every delivery." },
-        { "title": "Quality", "body": "International standards, applied consistently across every division." },
-        { "title": "Partnership", "body": "Long-term relationships over one-off transactions." },
-        { "title": "Support", "body": "After-sales and maintenance are part of the promise, not an add-on." }
+        { "title": "Excellence", "body": "We hold every product and project to the highest standard." },
+        { "title": "Integrity", "body": "Honest advice and dependable delivery, every time." },
+        { "title": "Innovation", "body": "Smarter, integrated solutions across our disciplines." },
+        { "title": "Quality", "body": "Rigorous quality assurance from concept to handover." },
+        { "title": "Sustainability", "body": "Responsible, future-minded engineering and sourcing." },
+        { "title": "Customer satisfaction", "body": "Long-term partnerships built around our clients' success." }
       ],
-      "advantageTitle": "What makes us different",
+      "advantageTitle": "Why choose us",
       "advantage": [
-        "Multi-industry expertise under one trusted name",
-        "A strong after-sales and ongoing support culture",
-        "Local market knowledge with international sourcing standards",
-        "A long-term partnership approach, not one-off transactions"
+        "More than 15 years of combined industry experience",
+        "Multidisciplinary expertise across healthcare, niche perfumes & cosmetics, construction and architectural design",
+        "A commitment to quality, reliability, and customer satisfaction",
+        "Innovative and sustainable engineering solutions",
+        "Professional project execution and technical support",
+        "Long-term partnerships built on trust and integrity"
       ],
       "leadership": {
         "label": "Leadership",
-        "quote": "We built this company to be the partner we would want ourselves — dependable, technically capable, and genuinely committed long after the sale.",
-        "name": "Khalid Attallah Al Osaimi",
-        "role": "Founder"
+        "quote": "We built this establishment to deliver reliable, integrated solutions under one roof — and to stand behind every project long after delivery.",
+        "name": "The Founding Team",
+        "role": "Khalid Attallah Al Osaimi Est."
       }
     },
     "contact": {
@@ -346,7 +349,7 @@
       "close": "Close chat"
     },
     "footer": {
-      "about": "A Saudi trading and contracting group delivering medical equipment, perfume & cosmetic development, and construction & waterproofing — under one trusted name.",
+      "about": "A multidisciplinary Saudi group delivering medical equipment, perfume & cosmetic development, and construction, architectural design & waterproofing — under one trusted name.",
       "quickLinks": "Quick links",
       "divisionsTitle": "Divisions",
       "contactTitle": "Contact",

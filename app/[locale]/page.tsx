@@ -37,9 +37,9 @@ export default async function V4Home({
       <DivisionsShowcase />
       <WhyChoose />
       <ProcessSteps />
-      <Certifications />
+      {/* <Certifications /> */}
       <ProjectsPreview />
-      <Testimonials />
+      {/* <Testimonials /> */}
       <ClosingCTA />
     </>
   );

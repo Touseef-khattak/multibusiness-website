@@ -70,16 +70,16 @@
   },
   "divisions": {
     "medical": {
-      "name": "Medical Equipment & Supplies",
-      "short": "Reliable medical equipment, instruments, accessories, and consumables — backed by responsive after-sales support and maintenance you can count on."
+      "name": "Healthcare Solutions",
+      "short": "Comprehensive medical equipment, tools, instruments, accessories and consumables — backed by dependable after-sales support and maintenance."
     },
     "perfumes": {
-      "name": "Perfumes & Cosmetics",
-      "short": "From fragrance formulation to private label production and packaging design — we bring premium beauty products to market, end to end."
+      "name": "Perfume & Cosmetic Development",
+      "short": "From product formulation and private-label manufacturing to quality testing, regulatory compliance and packaging design — premium products, end to end."
     },
     "construction": {
-      "name": "Construction & Waterproofing",
-      "short": "Architectural and structural design, general contracting, and specialized waterproofing & insulation — delivered with full project supervision."
+      "name": "Construction, Design & Waterproofing",
+      "short": "Architectural and structural design, general contracting, specialized waterproofing and sustainable engineering — with full project supervision."
     }
   },
   "services": {
