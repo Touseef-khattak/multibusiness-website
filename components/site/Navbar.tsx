@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import { DIVISIONS } from '@/lib/divisions';
@@ -44,13 +45,15 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
-        <Link href="/" className="flex flex-col leading-none">
-          <span className="font-display text-lg font-semibold tracking-wide text-pearl">
-            {tSite('company')}
-          </span>
-          <span className="mt-1 text-[0.6rem] uppercase tracking-[0.34em] text-champagne-300">
-            {t('home') && tSite('tagline')}
-          </span>
+        <Link href="/" className="flex items-center" aria-label={tSite('company')}>
+          <Image
+            src="/assets/logo-light.png"
+            alt={tSite('company')}
+            width={500}
+            height={500}
+            priority
+            className="h-12 w-auto sm:h-14"
+          />
         </Link>
 
         {/* desktop */}

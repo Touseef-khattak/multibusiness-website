@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { DIVISIONS } from '@/lib/divisions';
@@ -20,12 +21,13 @@ export default function Footer() {
         <div className="grid gap-12 lg:grid-cols-12">
           {/* brand */}
           <div className="lg:col-span-4">
-            <p className="font-display text-2xl font-semibold text-pearl">
-              {tSite('company')}
-            </p>
-            <p className="mt-1 text-[0.65rem] uppercase tracking-[0.3em] text-champagne-300">
-              {tSite('tagline')}
-            </p>
+            <Image
+              src="/assets/logo-light.png"
+              alt={tSite('company')}
+              width={1024}
+              height={1024}
+              className="h-20 w-auto"
+            />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-pearl-muted">
               {tf('about')}
             </p>
