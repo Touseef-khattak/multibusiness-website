@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { sendInquiryEmail } from '@/lib/mailer';
+import { sendInquiryEmail, sendAcknowledgementEmail } from '@/lib/mailer';
 
 // nodemailer needs the Node.js runtime (not edge).
 export const runtime = 'nodejs';
@@ -23,6 +23,8 @@ export async function POST(request: Request) {
     );
   }
 
+  const locale = data?.locale === 'ar' ? 'ar' : 'en';
+
   try {
     const delivered = await sendInquiryEmail(data);
     if (!delivered) {
@@ -32,6 +34,15 @@ export async function POST(request: Request) {
         ...data,
       });
     }
+
+    // Best-effort auto-acknowledgement to the submitter. Never block the
+    // response on it — the admin notification above is the critical one.
+    try {
+      await sendAcknowledgementEmail(data, locale);
+    } catch (ackErr) {
+      console.error('[contact inquiry] acknowledgement email failed:', ackErr);
+    }
+
     return NextResponse.json({ ok: true, delivered });
   } catch (err) {
     console.error('[contact inquiry] email send failed:', err);

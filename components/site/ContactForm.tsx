@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useTranslations, useLocale } from 'next-intl';
 import {
   emptyContactForm,
   validateContact,
@@ -19,6 +19,7 @@ export default function ContactForm() {
   const t = useTranslations('contact.form');
   const tv = useTranslations('contact.validation');
   const to = useTranslations('contact.divisionOptions');
+  const locale = useLocale();
 
   const [values, setValues] = useState<ContactFormValues>(emptyContactForm);
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -59,7 +60,7 @@ export default function ContactForm() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, locale }),
       });
       if (!res.ok) throw new Error('request failed');
       setStatus('success');

@@ -1,7 +1,7 @@
 // Shared, non-visual constants. Swap these placeholders for real client data later.
 
 // Placeholder WhatsApp number (Saudi Arabia format). Replace with the confirmed number.
-export const WHATSAPP_NUMBER = '+9664031055659';
+export const WHATSAPP_NUMBER = '9664031055659';
 
 // Placeholder map embed centred on Saudi Arabia. Replace src once the exact pin is confirmed.
 export const MAP_EMBED_SRC =
@@ -12,6 +12,8 @@ export const CONTACT_PHONE = '+966 40 310 55659';
 
 /** Build a click-to-chat WhatsApp link with an optional prefilled message. */
 export function whatsappLink(message?: string): string {
-  const base = `https://wa.me/${WHATSAPP_NUMBER}`;
+  // wa.me requires digits only — strip "+", spaces, dashes, etc.
+  const number = WHATSAPP_NUMBER.replace(/\D/g, '');
+  const base = `https://wa.me/${number}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }

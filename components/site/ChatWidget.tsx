@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useTranslations, useLocale } from 'next-intl';
 import { AnimatePresence, motion } from 'framer-motion';
 import { whatsappLink } from '@/lib/config';
 import { WhatsApp, Chat, Close, Arrow } from './icons';
@@ -11,6 +11,7 @@ import { WhatsApp, Chat, Close, Arrow } from './icons';
 export default function ChatWidget() {
   const t = useTranslations('site.chat');
   const tw = useTranslations('whatsapp');
+  const locale = useLocale();
   const [open, setOpen] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -39,6 +40,7 @@ export default function ChatWidget() {
           division: 'unsure',
           message,
           source: 'chat-widget',
+          locale,
         }),
       });
     } catch {
