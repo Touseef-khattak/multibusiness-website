@@ -55,7 +55,7 @@ export default function HeroSlider() {
 
   return (
     <section
-      className="relative isolate flex min-h-[640px] items-center overflow-hidden bg-obsidian-950 [block-size:92svh]"
+      className="relative isolate flex min-h-[88svh] flex-col overflow-hidden bg-obsidian-950"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-roledescription="carousel"
@@ -118,8 +118,8 @@ export default function HeroSlider() {
       </div>
 
       {/* ---- Content ---- */}
-      <div className="mx-auto w-full max-w-7xl px-5 pt-20 sm:px-8">
-        <div className="max-w-2xl">
+      <div className="relative z-[1] mx-auto flex w-full max-w-7xl flex-1 items-center px-5 pb-8 pt-28 sm:px-8 sm:pt-24">
+        <div className="w-full max-w-2xl">
           <AnimatePresence mode="wait">
             <motion.div
               key={slide.key}
@@ -192,7 +192,7 @@ export default function HeroSlider() {
       </button>
 
       {/* ---- Division tabs / pagination (keeps all three divisions visible) ---- */}
-      <div className="absolute inset-x-0 bottom-0 z-10">
+      <div className="relative z-10 w-full">
         <div className="mx-auto max-w-7xl px-5 pb-7 sm:px-8">
           <div className="grid gap-2 sm:grid-cols-3">
             {SLIDES.map((s, i) => {
