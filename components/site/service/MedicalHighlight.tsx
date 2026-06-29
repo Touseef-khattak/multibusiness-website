@@ -1,9 +1,11 @@
+import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import { Check, Shield } from '@/components/site/icons';
 import Reveal from '@/components/site/Reveal';
 
 interface Props {
   accent: string;
+  image?: string | null;
 }
 
 interface Highlight {
@@ -14,7 +16,7 @@ interface Highlight {
 
 // Medical signature: a standout accent panel framing the after-sales /
 // maintenance promise — the differentiator for the healthcare division.
-export default async function MedicalHighlight({ accent }: Props) {
+export default async function MedicalHighlight({ accent, image }: Props) {
   const t = await getTranslations('site.services.medical');
   const tc = await getTranslations('site.services.common');
   const h = t.raw('highlight') as Highlight;
@@ -54,13 +56,32 @@ export default async function MedicalHighlight({ accent }: Props) {
                 <p className="mt-6 max-w-md text-base leading-relaxed text-pearl-dim sm:text-lg">
                   {h.body}
                 </p>
-                <span
-                  className="mt-10 inline-grid h-16 w-16 place-items-center rounded-2xl text-3xl"
-                  style={{ color: accent, backgroundColor: `${accent}1f` }}
-                  aria-hidden
-                >
-                  <Shield />
-                </span>
+                {image ? (
+                  <div
+                    className="relative mt-10 aspect-[16/10] overflow-hidden rounded-2xl border"
+                    style={{
+                      borderColor: `${accent}40`,
+                      background: `radial-gradient(120% 120% at 50% 0%, ${accent}1f, rgba(6,10,24,0.6))`,
+                    }}
+                  >
+                    <Image
+                      src={image}
+                      alt=""
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 1024px) 100vw, 45vw"
+                      className="object-contain p-6"
+                    />
+                  </div>
+                ) : (
+                  <span
+                    className="mt-10 inline-grid h-16 w-16 place-items-center rounded-2xl text-3xl"
+                    style={{ color: accent, backgroundColor: `${accent}1f` }}
+                    aria-hidden
+                  >
+                    <Shield />
+                  </span>
+                )}
               </div>
 
               <ul className="grid gap-4 self-center lg:col-span-6">

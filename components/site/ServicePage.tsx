@@ -32,24 +32,43 @@ type DivisionMedia = {
   capabilities: string | null;
   process: string | null;
   journey: string | null; // perfume signature feature image
+  highlight?: string | null; // medical signature feature image
   systems: string[]; // construction signature, aligned to systems.items
   projects: string[];
   gallery: string[];
+  /** images are transparent product cutouts → render object-contain on dark panels */
+  contain?: boolean;
 };
 
 const C = '/assets/cosmetics';
 const K = '/assets/Construction';
+const M = '/assets/Medical-equipments';
 
 const SERVICE_MEDIA: Record<DivisionKey, DivisionMedia> = {
   medical: {
     hero: null,
-    overview: null,
+    overview: `${M}/102.png`,
     capabilities: null,
     process: null,
     journey: null,
+    highlight: `${M}/86.png`,
     systems: [],
-    projects: [],
-    gallery: [],
+    contain: true,
+    projects: [`${M}/108.png`, `${M}/109.png`],
+    gallery: [
+      `${M}/65.png`,
+      `${M}/67.png`,
+      `${M}/69.png`,
+      `${M}/70.png`,
+      `${M}/71.png`,
+      `${M}/74.png`,
+      `${M}/99.png`,
+      `${M}/100.png`,
+      `${M}/101.png`,
+      `${M}/103.png`,
+      `${M}/105.png`,
+      `${M}/107.png`,
+    ],
   },
   perfumes: {
     hero: `${C}/2196344c-0ccf-4979-8cf1-973f8c0e4df3.jpeg`,
@@ -289,16 +308,25 @@ export default async function ServicePage({
             </div>
             {media.overview && (
               <Reveal delay={0.16}>
-                <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-white/10">
+                <div
+                  className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-white/10"
+                  style={
+                    media.contain
+                      ? { background: `radial-gradient(120% 120% at 50% 0%, ${accent}1f, rgba(6,10,24,0.9))` }
+                      : undefined
+                  }
+                >
                   <Image
                     src={media.overview}
                     alt=""
                     fill
                     loading="lazy"
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
+                    className={media.contain ? 'object-contain p-10' : 'object-cover'}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950/40 to-transparent" />
+                  {!media.contain && (
+                    <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950/40 to-transparent" />
+                  )}
                 </div>
               </Reveal>
             )}
@@ -332,7 +360,9 @@ export default async function ServicePage({
       </section>
 
       {/* 4 — Division-specific signature section */}
-      {division === 'medical' && <MedicalHighlight accent={accent} />}
+      {division === 'medical' && (
+        <MedicalHighlight accent={accent} image={media.highlight} />
+      )}
       {division === 'perfumes' && (
         <PerfumeJourney accent={accent} image={media.journey} />
       )}
@@ -460,7 +490,14 @@ export default async function ServicePage({
                     href="/projects"
                     className="group block h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] transition-colors hover:border-white/20"
                   >
-                    <div className="relative aspect-[16/7] overflow-hidden">
+                    <div
+                      className="relative aspect-[16/7] overflow-hidden"
+                      style={
+                        media.contain
+                          ? { background: `radial-gradient(120% 120% at 50% 0%, ${accent}14, rgba(6,10,24,0.85))` }
+                          : undefined
+                      }
+                    >
                       {media.projects[i] ? (
                         <>
                           <Image
@@ -468,14 +505,18 @@ export default async function ServicePage({
                             alt={project.title}
                             fill
                             sizes="(max-width: 640px) 100vw, 50vw"
-                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                            className={`transition-transform duration-500 group-hover:scale-105 ${
+                              media.contain ? 'object-contain p-4' : 'object-cover'
+                            }`}
                           />
-                          <div
-                            className="absolute inset-0"
-                            style={{
-                              background: `linear-gradient(to top, rgba(6,10,24,0.75), ${accent}1f)`,
-                            }}
-                          />
+                          {!media.contain && (
+                            <div
+                              className="absolute inset-0"
+                              style={{
+                                background: `linear-gradient(to top, rgba(6,10,24,0.75), ${accent}1f)`,
+                              }}
+                            />
+                          )}
                         </>
                       ) : (
                         <div
@@ -529,6 +570,7 @@ export default async function ServicePage({
               images={media.gallery}
               accent={accent}
               label={tDiv(`${division}.name`)}
+              contain={media.contain}
             />
           </div>
         </section>

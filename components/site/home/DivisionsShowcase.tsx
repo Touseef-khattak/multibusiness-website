@@ -10,9 +10,16 @@ import Reveal from '@/components/site/Reveal';
 // home page never shows the same photo twice. Medical stays placeholder until
 // surgical imagery is supplied.
 const SHOWCASE_IMAGE: Record<DivisionKey, string | null> = {
-  medical: null,
+  medical: '/assets/Medical-equipments/71.png',
   perfumes: '/assets/cosmetics/207ea836-26f6-4f73-958f-07c875c00937.jpeg',
   construction: '/assets/Construction/epoxy-floor-facility.jpg',
+};
+
+// Medical images are transparent product cutouts → object-contain on a dark panel.
+const SHOWCASE_CONTAIN: Record<DivisionKey, boolean> = {
+  medical: true,
+  perfumes: false,
+  construction: false,
 };
 
 // The signature section: three large, distinct, accent-tinted division panels.
@@ -48,9 +55,11 @@ export default async function DivisionsShowcase() {
                       i % 2 === 1 ? 'lg:order-2' : ''
                     }`}
                     style={
-                      SHOWCASE_IMAGE[d.key]
-                        ? undefined
-                        : { background: `linear-gradient(135deg, ${accent}26, rgba(0,0,0,0.4))` }
+                      !SHOWCASE_IMAGE[d.key]
+                        ? { background: `linear-gradient(135deg, ${accent}26, rgba(0,0,0,0.4))` }
+                        : SHOWCASE_CONTAIN[d.key]
+                          ? { background: `radial-gradient(120% 120% at 50% 0%, ${accent}1f, rgba(6,10,24,0.9))` }
+                          : undefined
                     }
                   >
                     {SHOWCASE_IMAGE[d.key] ? (
@@ -61,9 +70,13 @@ export default async function DivisionsShowcase() {
                           fill
                           loading="lazy"
                           sizes="(max-width: 1024px) 100vw, 42vw"
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          className={`transition-transform duration-500 group-hover:scale-105 ${
+                            SHOWCASE_CONTAIN[d.key] ? 'object-contain p-8' : 'object-cover'
+                          }`}
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950/60 via-transparent to-transparent" />
+                        {!SHOWCASE_CONTAIN[d.key] && (
+                          <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950/60 via-transparent to-transparent" />
+                        )}
                       </>
                     ) : (
                       <div

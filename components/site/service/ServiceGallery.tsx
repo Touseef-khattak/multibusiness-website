@@ -12,10 +12,13 @@ export default function ServiceGallery({
   images,
   accent,
   label,
+  contain = false,
 }: {
   images: string[];
   accent: string;
   label: string;
+  /** transparent product cutouts → object-contain on a dark panel */
+  contain?: boolean;
 }) {
   const [index, setIndex] = useState<number | null>(null);
   const open = index !== null;
@@ -54,6 +57,11 @@ export default function ServiceGallery({
               onClick={() => setIndex(i)}
               aria-label={`${label} — ${i + 1} (open)`}
               className="group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne-300/60"
+              style={
+                contain
+                  ? { background: `radial-gradient(120% 120% at 50% 0%, ${accent}14, rgba(6,10,24,0.85))` }
+                  : undefined
+              }
             >
               <Image
                 src={src}
@@ -61,9 +69,15 @@ export default function ServiceGallery({
                 fill
                 loading="lazy"
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                className={`transition-transform duration-700 ease-out ${
+                  contain
+                    ? 'object-contain p-5 group-hover:scale-105'
+                    : 'object-cover group-hover:scale-110'
+                }`}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950/70 via-transparent to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
+              {!contain && (
+                <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950/70 via-transparent to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
+              )}
               <span
                 className="absolute inset-x-0 bottom-0 h-0.5 scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
                 style={{ backgroundColor: accent }}
