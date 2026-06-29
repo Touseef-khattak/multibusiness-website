@@ -69,12 +69,12 @@ export default function Navbar() {
             onMouseLeave={() => setMega(false)}
           >
             <button
-              className={`flex items-center gap-1.5 text-sm tracking-wide transition ${
+              className={`flex items-center gap-1.5 text-md tracking-wide transition ${
                 pathname.startsWith('/services') ? 'text-champagne-300' : 'text-pearl-dim hover:text-pearl'
               }`}
             >
               {t('services')}
-              <ChevronDown className={`text-sm transition ${mega ? 'rotate-180' : ''}`} />
+              <ChevronDown className={`text-md transition ${mega ? 'rotate-180' : ''}`} />
             </button>
             {mega && (
               <div className="absolute start-1/2 top-full -translate-x-1/2 pt-5">
@@ -96,9 +96,9 @@ export default function Navbar() {
                           <DivisionIcon division={d.key} />
                         </span>
                         <span className="flex-1">
-                          <span className="flex items-center gap-1.5 text-sm font-semibold text-pearl">
+                          <span className="flex items-center gap-1.5 text-md font-semibold text-pearl">
                             {tDiv(`${d.key}.name`)}
-                            <ArrowUpRight className="flip-rtl text-sm text-champagne-300 opacity-0 transition group-hover:opacity-100" />
+                            <ArrowUpRight className="flip-rtl text-md text-champagne-300 opacity-0 transition group-hover:opacity-100" />
                           </span>
                           <span className="mt-0.5 block text-xs leading-relaxed text-pearl-muted">
                             {tItems(`${d.key}.tagline`)}
@@ -120,7 +120,7 @@ export default function Navbar() {
           <LanguageSwitcher className="text-pearl-dim hover:text-champagne-200" />
           <Link
             href="/contact"
-            className="rounded-full bg-champagne-300 px-5 py-2.5 text-sm font-semibold text-obsidian-900 transition hover:bg-champagne-200"
+            className="rounded-full bg-champagne-300 px-5 py-2.5 text-md font-semibold text-obsidian-900 transition hover:bg-champagne-200"
           >
             {t('getQuote')}
           </Link>
@@ -190,7 +190,7 @@ function NavLink({ href, active, label }: { href: string; active: boolean; label
   return (
     <Link
       href={href}
-      className={`relative text-sm tracking-wide transition ${
+      className={`relative text-md tracking-wide transition ${
         active ? 'text-champagne-300' : 'text-pearl-dim hover:text-pearl'
       }`}
     >

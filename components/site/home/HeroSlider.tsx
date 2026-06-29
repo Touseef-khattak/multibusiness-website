@@ -31,7 +31,7 @@ const SLIDES: Slide[] = DIVISIONS.map((d) => ({
   image: HERO_IMAGE[d.key],
 }));
 
-const AUTOPLAY_MS = 6500;
+const AUTOPLAY_MS = 4000;
 
 export default function HeroSlider() {
   const t = useTranslations('site.hero');
@@ -133,7 +133,7 @@ export default function HeroSlider() {
               }}
             >
               <Item>
-                <span className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.3em] text-champagne-300">
+                <span className="inline-flex items-center gap-2.5 text-sm font-semibold uppercase tracking-[0.3em] text-champagne-300">
                   <span className="h-px w-8 bg-champagne-300/60" />
                   {t('eyebrow')}
                 </span>
