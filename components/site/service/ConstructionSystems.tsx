@@ -1,10 +1,13 @@
+import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
-import { Check, Pin, Sparkle } from '@/components/site/icons';
+import { Check, Pin } from '@/components/site/icons';
 import SectionHeading from '@/components/site/SectionHeading';
 import Reveal from '@/components/site/Reveal';
 
 interface Props {
   accent: string;
+  /** image per system, aligned with systems.items */
+  images?: string[];
 }
 
 interface Coverage {
@@ -15,7 +18,7 @@ interface Coverage {
 // Construction signature: a deep waterproofing-systems grid, an applications
 // two-column list, and a coverage strip — modelled on a single-domain
 // waterproofing specialist.
-export default async function ConstructionSystems({ accent }: Props) {
+export default async function ConstructionSystems({ accent, images = [] }: Props) {
   const t = await getTranslations('site.services.construction');
   const tc = await getTranslations('site.services.common');
   const systemsSubtitle = t('systems.subtitle');
@@ -33,23 +36,36 @@ export default async function ConstructionSystems({ accent }: Props) {
           <div className="mt-14 grid gap-5 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
             {systems.map((system, i) => (
               <Reveal key={system} delay={(i % 4) * 0.06}>
-                <div className="group flex h-full flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-colors hover:border-white/20">
-                  <div className="flex items-center justify-between">
-                    <span
-                      className="grid h-11 w-11 place-items-center rounded-xl text-xl"
-                      style={{ color: accent, backgroundColor: `${accent}1f` }}
+                <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition-colors hover:border-white/20">
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    {images[i] ? (
+                      <Image
+                        src={images[i]}
+                        alt={system}
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 640px) 50vw, 25vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
+                    ) : (
+                      <div
+                        className="h-full w-full"
+                        style={{ background: `linear-gradient(135deg, ${accent}26, rgba(6,10,24,0.5))` }}
+                      />
+                    )}
+                    <div
+                      className="absolute inset-0"
+                      style={{ background: 'linear-gradient(to top, rgba(6,10,24,0.7), transparent 70%)' }}
                       aria-hidden
-                    >
-                      <Sparkle />
-                    </span>
+                    />
                     <span
-                      className="font-display text-sm"
-                      style={{ color: `${accent}99` }}
+                      className="absolute top-3 font-display text-sm text-pearl ltr:right-3 rtl:left-3"
+                      style={{ textShadow: '0 1px 4px rgba(0,0,0,0.6)' }}
                     >
                       {String(i + 1).padStart(2, '0')}
                     </span>
                   </div>
-                  <h3 className="font-display text-base font-medium leading-snug text-pearl">
+                  <h3 className="flex-1 p-6 font-display text-base font-medium leading-snug text-pearl">
                     {system}
                   </h3>
                 </div>

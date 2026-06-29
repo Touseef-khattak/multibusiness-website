@@ -1,9 +1,19 @@
+import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { DIVISIONS } from '@/lib/divisions';
+import { DIVISIONS, type DivisionKey } from '@/lib/divisions';
 import { DivisionIcon, DIVISION_ACCENT, Arrow } from '@/components/site/icons';
 import SectionHeading from '@/components/site/SectionHeading';
 import Reveal from '@/components/site/Reveal';
+
+// Showcase image per division — chosen to differ from the hero slider so the
+// home page never shows the same photo twice. Medical stays placeholder until
+// surgical imagery is supplied.
+const SHOWCASE_IMAGE: Record<DivisionKey, string | null> = {
+  medical: null,
+  perfumes: '/assets/cosmetics/207ea836-26f6-4f73-958f-07c875c00937.jpeg',
+  construction: '/assets/Construction/epoxy-floor-facility.jpg',
+};
 
 // The signature section: three large, distinct, accent-tinted division panels.
 export default async function DivisionsShowcase() {
@@ -37,19 +47,38 @@ export default async function DivisionsShowcase() {
                     className={`relative aspect-[16/10] overflow-hidden rounded-2xl border border-pearl/5 lg:col-span-5 ${
                       i % 2 === 1 ? 'lg:order-2' : ''
                     }`}
-                    style={{
-                      background: `linear-gradient(135deg, ${accent}26, rgba(0,0,0,0.4))`,
-                    }}
+                    style={
+                      SHOWCASE_IMAGE[d.key]
+                        ? undefined
+                        : { background: `linear-gradient(135deg, ${accent}26, rgba(0,0,0,0.4))` }
+                    }
                   >
-                    <div
-                      className="absolute inset-0 grid place-items-center text-[8rem] transition-transform duration-500 group-hover:scale-105"
-                      style={{ color: accent }}
-                    >
-                      <DivisionIcon division={d.key} />
-                    </div>
+                    {SHOWCASE_IMAGE[d.key] ? (
+                      <>
+                        <Image
+                          src={SHOWCASE_IMAGE[d.key]!}
+                          alt={tDiv(`${d.key}.name`)}
+                          fill
+                          loading="lazy"
+                          sizes="(max-width: 1024px) 100vw, 42vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950/60 via-transparent to-transparent" />
+                      </>
+                    ) : (
+                      <div
+                        className="absolute inset-0 grid place-items-center text-[8rem] transition-transform duration-500 group-hover:scale-105"
+                        style={{ color: accent }}
+                      >
+                        <DivisionIcon division={d.key} />
+                      </div>
+                    )}
                     <span
                       className="absolute top-5 font-display text-5xl font-medium ltr:left-6 rtl:right-6"
-                      style={{ color: `${accent}cc` }}
+                      style={{
+                        color: SHOWCASE_IMAGE[d.key] ? '#fff' : `${accent}cc`,
+                        textShadow: SHOWCASE_IMAGE[d.key] ? '0 2px 8px rgba(0,0,0,0.6)' : undefined,
+                      }}
                     >
                       {d.index}
                     </span>

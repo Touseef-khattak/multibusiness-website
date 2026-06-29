@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
-import Hero from '@/components/site/home/Hero';
+import HeroSlider from '@/components/site/home/HeroSlider';
 import StatsBand from '@/components/site/home/StatsBand';
 import IntroStatement from '@/components/site/home/IntroStatement';
 import DivisionsShowcase from '@/components/site/home/DivisionsShowcase';
@@ -31,7 +31,7 @@ export default async function V4Home({
 
   return (
     <>
-      <Hero />
+      <HeroSlider />
       <StatsBand />
       <IntroStatement />
       <DivisionsShowcase />

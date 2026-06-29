@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { DIVISIONS, type DivisionKey } from '@/lib/divisions';
@@ -13,10 +14,88 @@ import {
 } from '@/components/site/icons';
 import SectionHeading from '@/components/site/SectionHeading';
 import Reveal from '@/components/site/Reveal';
+import Parallax from '@/components/site/Parallax';
+import ParallaxImage from '@/components/site/ParallaxImage';
+import ParallaxBackground from '@/components/site/ParallaxBackground';
 import CountUp from '@/components/site/CountUp';
 import MedicalHighlight from '@/components/site/service/MedicalHighlight';
 import PerfumeJourney from '@/components/site/service/PerfumeJourney';
 import ConstructionSystems from '@/components/site/service/ConstructionSystems';
+import ServiceGallery from '@/components/site/service/ServiceGallery';
+
+// Real photography per division. `hero` = full-bleed hero backdrop, `projects`
+// = related-project card images (by index), `gallery` = everything else, shown
+// in the gallery section. Medical stays placeholder until imagery is supplied.
+type DivisionMedia = {
+  hero: string | null;
+  overview: string | null;
+  capabilities: string | null;
+  process: string | null;
+  journey: string | null; // perfume signature feature image
+  systems: string[]; // construction signature, aligned to systems.items
+  projects: string[];
+  gallery: string[];
+};
+
+const C = '/assets/cosmetics';
+const K = '/assets/Construction';
+
+const SERVICE_MEDIA: Record<DivisionKey, DivisionMedia> = {
+  medical: {
+    hero: null,
+    overview: null,
+    capabilities: null,
+    process: null,
+    journey: null,
+    systems: [],
+    projects: [],
+    gallery: [],
+  },
+  perfumes: {
+    hero: `${C}/2196344c-0ccf-4979-8cf1-973f8c0e4df3.jpeg`,
+    overview: `${C}/2fdd7db2-2e04-46f1-8bff-62ce44b537d2.jpeg`,
+    capabilities: `${C}/fde37519-0461-40c9-92dc-c0d149c878f7.jpeg`,
+    process: `${C}/5dab9fc3-c22a-467f-8124-9e787c9196ba.jpeg`,
+    journey: `${C}/9ff6766d-112b-45fe-9a12-f746c4934d27.jpeg`,
+    systems: [],
+    projects: [
+      `${C}/207ea836-26f6-4f73-958f-07c875c00937.jpeg`,
+      `${C}/9b8ff3e4-c6fc-49de-8dcf-93f37476d5f8.jpeg`,
+    ],
+    gallery: [
+      `${C}/e80b4f50-db0f-459b-9dec-cf392ea17837.jpeg`,
+      `${C}/cb0a1617-cca9-4f2c-b444-55572ba19928.jpeg`,
+      `${C}/cc5d8dee-de38-4ee4-9947-d088b82fb547.jpeg`,
+    ],
+  },
+  construction: {
+    hero: `${K}/Honed-concrete-satin-scaled-min.jpg`,
+    overview: `${K}/epoxy-floor-facility.jpg`,
+    capabilities: `${K}/terrace-waterproofing.jpg`,
+    process: `${K}/rooftop-membrane.jpg`,
+    journey: null,
+    // Aligned with site.services.construction.systems.items (8 systems)
+    systems: [
+      `${K}/bituminous-membrane-rolls.jpg`,
+      `${K}/membrane-roller-roof.jpg`,
+      `${K}/polyurea-waterproofing-NewTec-Group.webp`,
+      `${K}/wet-area-waterproofing.jpg`,
+      `${K}/23Ud87SQ2UFRHQsuWANwbsR.jpg`,
+      `${K}/foam-insulation-roof.jpg`,
+      `${K}/foam-insulation-tank.jpg`,
+      `${K}/rooftop-membrane-detail.jpg`,
+    ],
+    projects: [
+      `${K}/polyurea-waterproofing-NewTec-Group.webp`,
+      `${K}/hanger-with-concrete-floors-768x513.jpg`,
+    ],
+    gallery: [
+      `${K}/Saudi-MoT-Preparation-Hajj-2020---1441.jpg`,
+      `${K}/parking-epoxy.jpg`,
+      `${K}/asphalt-paving.jpg`,
+    ],
+  },
+};
 
 type Capability = { title: string; body: string };
 type Stat = { value: string; label?: string };
@@ -44,6 +123,7 @@ export default async function ServicePage({
   division: DivisionKey;
 }) {
   const accent = DIVISION_ACCENT[division];
+  const media = SERVICE_MEDIA[division];
   const t = await getTranslations(`site.services.${division}`);
   const tc = await getTranslations('site.services.common');
   const tDiv = await getTranslations('divisions');
@@ -77,22 +157,56 @@ export default async function ServicePage({
   const ctaLabel = t('cta');
   const prefill = `${tDiv(`${division}.name`)} — ${ctaLabel}`;
 
+  const capabilityCards = capabilities.map((cap, i) => {
+    const Icon = CAP_ICONS[i % CAP_ICONS.length];
+    return (
+      <Reveal key={cap.title} delay={(i % 3) * 0.07}>
+        <div className="group flex h-full flex-col rounded-2xl border border-white/10 bg-obsidian-900/60 p-7 backdrop-blur-md transition-colors hover:border-white/20">
+          <span
+            className="grid h-12 w-12 place-items-center rounded-xl text-2xl"
+            style={{ color: accent, backgroundColor: `${accent}1f` }}
+            aria-hidden
+          >
+            {Icon === null ? <DivisionIcon division={division} /> : <Icon />}
+          </span>
+          <h3 className="mt-6 font-display text-lg font-medium leading-snug text-pearl">
+            {cap.title}
+          </h3>
+          <p className="mt-3 text-sm leading-relaxed text-pearl-dim">{cap.body}</p>
+        </div>
+      </Reveal>
+    );
+  });
+
   return (
     <main className="bg-obsidian-950">
       {/* 1 — Hero */}
       <section className="relative isolate overflow-hidden bg-obsidian-950 pb-20 pt-32 sm:pb-28 sm:pt-44">
         <div className="absolute inset-0 -z-10" aria-hidden>
           <div className="absolute inset-0 bg-gradient-to-b from-obsidian-900 via-obsidian-950 to-obsidian-950" />
-          <div
-            className="absolute -top-32 start-1/2 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full opacity-60 blur-3xl rtl:translate-x-1/2"
-            style={{ backgroundColor: `${accent}26` }}
-          />
-          <div
-            className="pointer-events-none absolute bottom-[-6rem] text-[26rem] leading-none opacity-[0.05] ltr:right-[-4rem] rtl:left-[-4rem]"
-            style={{ color: accent }}
+          {media.hero ? (
+            <>
+              <ParallaxImage src={media.hero} className="object-cover opacity-70" />
+              <div className="absolute inset-0 bg-gradient-to-r from-obsidian-950 via-obsidian-950/90 to-obsidian-950/55 rtl:bg-gradient-to-l" />
+              <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/40 to-transparent" />
+            </>
+          ) : (
+            <div
+              className="pointer-events-none absolute bottom-[-6rem] text-[26rem] leading-none opacity-[0.05] ltr:right-[-4rem] rtl:left-[-4rem]"
+              style={{ color: accent }}
+            >
+              <DivisionIcon division={division} />
+            </div>
+          )}
+          <Parallax
+            className="absolute -top-32 start-1/2 h-[34rem] w-[34rem] -translate-x-1/2 rtl:translate-x-1/2"
+            distance={40}
           >
-            <DivisionIcon division={division} />
-          </div>
+            <div
+              className="h-full w-full rounded-full opacity-60 blur-3xl"
+              style={{ backgroundColor: `${accent}26` }}
+            />
+          </Parallax>
         </div>
 
         <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
@@ -141,82 +255,108 @@ export default async function ServicePage({
       </section>
 
       {/* 2 — Lead / overview */}
-      <section className="border-t border-white/[0.06] bg-obsidian-900">
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-4">
+      <section className="relative overflow-hidden border-t border-white/[0.06] bg-obsidian-900">
+        <Parallax
+          className="pointer-events-none absolute -top-24 h-[28rem] w-[28rem] opacity-50 ltr:-right-24 rtl:-left-24"
+          distance={70}
+        >
+          <div
+            className="h-full w-full rounded-full blur-3xl"
+            style={{ backgroundColor: `${accent}1f` }}
+          />
+        </Parallax>
+        <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+          <div
+            className={`grid gap-10 lg:gap-16 ${
+              media.overview ? 'lg:grid-cols-2 lg:items-center' : 'lg:grid-cols-12'
+            }`}
+          >
+            <div className={media.overview ? '' : 'lg:col-span-8 lg:col-start-5'}>
               <Reveal>
                 <span
                   className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.3em]"
                   style={{ color: accent }}
                 >
-                  <span
-                    className="h-px w-8"
-                    style={{ backgroundColor: `${accent}99` }}
-                  />
+                  <span className="h-px w-8" style={{ backgroundColor: `${accent}99` }} />
                   {tc('overview')}
                 </span>
               </Reveal>
-            </div>
-            <div className="lg:col-span-8">
               <Reveal delay={0.1}>
-                <p className="font-display text-2xl font-medium leading-[1.4] tracking-tight text-pearl sm:text-3xl lg:text-[2.1rem]">
+                <p className="mt-6 font-display text-2xl font-medium leading-[1.4] tracking-tight text-pearl sm:text-3xl lg:text-[2.1rem]">
                   {t('lead')}
                 </p>
               </Reveal>
             </div>
+            {media.overview && (
+              <Reveal delay={0.16}>
+                <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-white/10">
+                  <Image
+                    src={media.overview}
+                    alt=""
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950/40 to-transparent" />
+                </div>
+              </Reveal>
+            )}
           </div>
         </div>
       </section>
 
-      {/* 3 — Capabilities */}
-      <section className="bg-obsidian-950">
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+      {/* 3 — Capabilities ("What we deliver") — parallax background + dark mask */}
+      <section className="relative isolate overflow-hidden bg-obsidian-950">
+        {media.capabilities && (
+          <>
+            <ParallaxBackground src={media.capabilities} />
+            {/* Darkish mask so the cards stay readable over the photo */}
+            <div className="absolute inset-0 bg-obsidian-950/80" aria-hidden />
+            <div
+              className="absolute inset-0 bg-gradient-to-b from-obsidian-950 via-transparent to-obsidian-950"
+              aria-hidden
+            />
+          </>
+        )}
+        <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
           <SectionHeading eyebrow={tc('capabilitiesTitle')} title={t('tagline')} />
-
           <div
             className={`mt-14 grid gap-5 sm:mt-16 sm:grid-cols-2 ${
               capabilities.length > 4 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
             }`}
           >
-            {capabilities.map((cap, i) => {
-              const Icon = CAP_ICONS[i % CAP_ICONS.length];
-              return (
-                <Reveal key={cap.title} delay={(i % 3) * 0.07}>
-                  <div className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-7 transition-colors hover:border-white/20">
-                    <span
-                      className="grid h-12 w-12 place-items-center rounded-xl text-2xl"
-                      style={{ color: accent, backgroundColor: `${accent}1f` }}
-                      aria-hidden
-                    >
-                      {Icon === null ? (
-                        <DivisionIcon division={division} />
-                      ) : (
-                        <Icon />
-                      )}
-                    </span>
-                    <h3 className="mt-6 font-display text-lg font-medium leading-snug text-pearl">
-                      {cap.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-pearl-dim">
-                      {cap.body}
-                    </p>
-                  </div>
-                </Reveal>
-              );
-            })}
+            {capabilityCards}
           </div>
         </div>
       </section>
 
       {/* 4 — Division-specific signature section */}
       {division === 'medical' && <MedicalHighlight accent={accent} />}
-      {division === 'perfumes' && <PerfumeJourney accent={accent} />}
-      {division === 'construction' && <ConstructionSystems accent={accent} />}
+      {division === 'perfumes' && (
+        <PerfumeJourney accent={accent} image={media.journey} />
+      )}
+      {division === 'construction' && (
+        <ConstructionSystems accent={accent} images={media.systems} />
+      )}
 
       {/* 5 — Process */}
-      <section className="border-t border-white/[0.06] bg-obsidian-900">
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+      <section className="relative overflow-hidden border-t border-white/[0.06] bg-obsidian-900">
+        {media.process && (
+          <div className="absolute inset-0" aria-hidden>
+            <Image
+              src={media.process}
+              alt=""
+              fill
+              loading="lazy"
+              sizes="100vw"
+              className="object-cover opacity-20"
+            />
+            <div className="absolute inset-0 bg-obsidian-900/85" />
+            <div className="absolute inset-0 bg-gradient-to-b from-obsidian-900 via-obsidian-900/80 to-obsidian-900" />
+          </div>
+        )}
+        <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
           <SectionHeading eyebrow={processEyebrow} title={processTitle} />
 
           <ol className="mt-14 grid gap-5 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
@@ -268,8 +408,17 @@ export default async function ServicePage({
       )}
 
       {/* 7 — Stats */}
-      <section className="border-y border-white/[0.06] bg-obsidian-900">
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+      <section className="relative overflow-hidden border-y border-white/[0.06] bg-obsidian-900">
+        <Parallax
+          className="pointer-events-none absolute -bottom-24 h-[26rem] w-[26rem] opacity-50 ltr:-left-20 rtl:-right-20"
+          distance={70}
+        >
+          <div
+            className="h-full w-full rounded-full blur-3xl"
+            style={{ backgroundColor: `${accent}1f` }}
+          />
+        </Parallax>
+        <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
           <Reveal>
             <span
               className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.3em]"
@@ -311,19 +460,39 @@ export default async function ServicePage({
                     href="/projects"
                     className="group block h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] transition-colors hover:border-white/20"
                   >
-                    <div
-                      className="relative flex aspect-[16/7] items-center justify-center"
-                      style={{
-                        background: `linear-gradient(135deg, ${accent}26, rgba(0,0,0,0.4))`,
-                      }}
-                    >
-                      <span
-                        className="text-[5rem] transition-transform duration-500 group-hover:scale-105"
-                        style={{ color: accent }}
-                        aria-hidden
-                      >
-                        <DivisionIcon division={project.division} />
-                      </span>
+                    <div className="relative aspect-[16/7] overflow-hidden">
+                      {media.projects[i] ? (
+                        <>
+                          <Image
+                            src={media.projects[i]}
+                            alt={project.title}
+                            fill
+                            sizes="(max-width: 640px) 100vw, 50vw"
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                          <div
+                            className="absolute inset-0"
+                            style={{
+                              background: `linear-gradient(to top, rgba(6,10,24,0.75), ${accent}1f)`,
+                            }}
+                          />
+                        </>
+                      ) : (
+                        <div
+                          className="flex h-full items-center justify-center"
+                          style={{
+                            background: `linear-gradient(135deg, ${accent}26, rgba(0,0,0,0.4))`,
+                          }}
+                        >
+                          <span
+                            className="text-[5rem] transition-transform duration-500 group-hover:scale-105"
+                            style={{ color: accent }}
+                            aria-hidden
+                          >
+                            <DivisionIcon division={project.division} />
+                          </span>
+                        </div>
+                      )}
                       <ArrowUpRight className="absolute top-5 text-lg text-pearl-muted transition group-hover:text-champagne-300 ltr:right-5 rtl:left-5" />
                     </div>
                     <div className="p-7">
@@ -347,6 +516,20 @@ export default async function ServicePage({
                 </Reveal>
               ))}
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* 8.5 — Gallery (all remaining division photography) */}
+      {media.gallery.length > 0 && (
+        <section className="border-t border-white/[0.06] bg-obsidian-950">
+          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+            <SectionHeading eyebrow={tc('galleryTitle')} title={t('tagline')} />
+            <ServiceGallery
+              images={media.gallery}
+              accent={accent}
+              label={tDiv(`${division}.name`)}
+            />
           </div>
         </section>
       )}
@@ -390,13 +573,14 @@ export default async function ServicePage({
 
       {/* 10 — CTA band */}
       <section className="relative overflow-hidden bg-obsidian-950">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-60"
-          style={{
-            background: `radial-gradient(60% 120% at 50% 0%, ${accent}26, transparent 70%)`,
-          }}
-          aria-hidden
-        />
+        <Parallax className="pointer-events-none absolute inset-0 opacity-60" distance={60}>
+          <div
+            className="h-full w-full"
+            style={{
+              background: `radial-gradient(60% 120% at 50% 0%, ${accent}26, transparent 70%)`,
+            }}
+          />
+        </Parallax>
         <div className="relative mx-auto max-w-4xl px-5 py-24 text-center sm:px-8 sm:py-32">
           <Reveal>
             <span

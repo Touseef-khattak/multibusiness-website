@@ -1,9 +1,11 @@
+import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import SectionHeading from '@/components/site/SectionHeading';
 import Reveal from '@/components/site/Reveal';
 
 interface Props {
   accent: string;
+  image?: string | null;
 }
 
 interface Step {
@@ -14,7 +16,7 @@ interface Step {
 
 // Perfumes signature: a luxurious concept-to-shelf journey rendered as four
 // large numbered steps on a soft accent-lit stage.
-export default async function PerfumeJourney({ accent }: Props) {
+export default async function PerfumeJourney({ accent, image }: Props) {
   const t = await getTranslations('site.services.perfumes');
   const subtitle = t('journey.subtitle');
   const steps = t.raw('journey.steps') as Step[];
@@ -29,8 +31,32 @@ export default async function PerfumeJourney({ accent }: Props) {
       <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
         <SectionHeading eyebrow={subtitle} title={t('tagline')} />
 
-        <ol className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-pearl/10 bg-pearl/[0.05] sm:mt-20 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step, i) => (
+        <div
+          className={`mt-16 grid gap-8 sm:mt-20 ${
+            image ? 'lg:grid-cols-5 lg:items-stretch' : ''
+          }`}
+        >
+          {image && (
+            <Reveal className="lg:col-span-2">
+              <div className="relative h-full min-h-[24rem] overflow-hidden rounded-3xl border border-pearl/10">
+                <Image
+                  src={image}
+                  alt=""
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950/50 to-transparent" />
+              </div>
+            </Reveal>
+          )}
+          <ol
+            className={`grid gap-px overflow-hidden rounded-3xl border border-pearl/10 bg-pearl/[0.05] sm:grid-cols-2 ${
+              image ? 'lg:col-span-3' : 'lg:grid-cols-4'
+            }`}
+          >
+            {steps.map((step, i) => (
             <Reveal as="li" key={step.no} delay={i * 0.08} className="h-full">
               <div className="group relative flex h-full flex-col gap-5 bg-obsidian-950/50 p-8 transition-colors hover:bg-obsidian-950/20">
                 <span
@@ -53,7 +79,8 @@ export default async function PerfumeJourney({ accent }: Props) {
               </div>
             </Reveal>
           ))}
-        </ol>
+          </ol>
+        </div>
       </div>
     </section>
   );
