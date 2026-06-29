@@ -17,18 +17,18 @@ interface Slide {
   image: string | null;
 }
 
-// Image is optional per slide — medical stays a styled placeholder until the
-// surgical photography is supplied.
+// Purpose-built navy + gold hero banners, one per division.
+const HERO_IMAGE: Record<DivisionKey, string> = {
+  medical: '/assets/Hero/hero-medical.png',
+  perfumes: '/assets/Hero/hero-perfumes.png',
+  construction: '/assets/Hero/hero-construction.png',
+};
+
 const SLIDES: Slide[] = DIVISIONS.map((d) => ({
   key: d.key,
   index: d.index,
   slug: d.slug,
-  image:
-    d.key === 'perfumes'
-      ? '/assets/cosmetics/fde37519-0461-40c9-92dc-c0d149c878f7.jpeg'
-      : d.key === 'construction'
-        ? '/assets/Construction/polyurea-waterproofing-NewTec-Group.webp'
-        : null,
+  image: HERO_IMAGE[d.key],
 }));
 
 const AUTOPLAY_MS = 6500;
@@ -113,7 +113,7 @@ export default function HeroSlider() {
           );
         })}
         {/* Legibility overlay — heavier under the text (start side), + vignette */}
-        <div className="absolute inset-0 bg-gradient-to-r from-obsidian-950 via-obsidian-950/85 to-obsidian-950/30 rtl:bg-gradient-to-l" />
+        <div className="absolute inset-0 bg-gradient-to-r from-obsidian-950 via-obsidian-950/40 to-obsidian-950/30 rtl:bg-gradient-to-l" />
         <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-obsidian-950/40" />
       </div>
 
