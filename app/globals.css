@@ -10,6 +10,17 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
+
+  /*
+   * Arabic is a cursive, connected script. Any positive letter-spacing forces
+   * the browser to render letters in their isolated forms (breaking the
+   * joining), which is why tracked eyebrows/labels looked "broken" in RTL.
+   * Neutralize letter-spacing across the RTL tree so text stays properly joined.
+   */
+  [dir='rtl'],
+  [dir='rtl'] * {
+    letter-spacing: 0 !important;
+  }
 }
 
 @layer utilities {
